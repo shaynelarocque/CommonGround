@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CommonGround — History</title>
+    <link rel="stylesheet" href="./history.css" />
+  </head>
+  <body>
+    <header class="cg-h">
+      <div class="cg-h-left">
+        <strong>CommonGround</strong>
+        <span class="cg-h-sub">history</span>
+      </div>
+      <div class="cg-h-right">
+        <span id="cg-count" class="cg-h-count"></span>
+      </div>
+    </header>
+
+    <section class="cg-map" id="cg-map" hidden>
+      <img id="cg-map-img" alt="Map of saved reforms" />
+    </section>
+
+    <section class="cg-grid" id="cg-grid"></section>
+
+    <div class="cg-empty" id="cg-empty" hidden>
+      <h2>No reforms yet</h2>
+      <p>Open Google Maps Street View, click <em>Reform this view</em>, and your reformed panoramas will land here.</p>
+    </div>
+
+    <script type="module" src="./history.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CommonGround — Reformed View</title>
+    <link rel="stylesheet" href="/pannellum/pannellum.css" />
+    <link rel="stylesheet" href="./viewer.css" />
+  </head>
+  <body>
+    <header class="cg-vh">
+      <div class="cg-vh-left">
+        <button id="cg-back" aria-label="Close" title="Back to Maps">←</button>
+        <strong>CommonGround</strong>
+        <span class="cg-vh-pano" id="cg-pano-id"></span>
+      </div>
+      <div class="cg-vh-right">
+        <span class="cg-vh-preset" id="cg-preset-label"></span>
+        <button id="cg-paint-toggle" title="Paint preserve regions on the input pano">Paint</button>
+        <button id="cg-regen" title="Regenerate from scratch">Regenerate</button>
+      </div>
+    </header>
+
+    <main class="cg-vmain">
+      <section class="cg-pane" id="cg-pane-real">
+        <div class="cg-pane-label">Today</div>
+        <div class="cg-pano" id="cg-real"></div>
+        <div class="cg-paint-toolbar" id="cg-paint-toolbar" hidden>
+          <div class="cg-paint-hint">Paint over what should be <strong>preserved</strong> — buildings, monuments, anything the AI shouldn't touch. Hold <kbd>space</kbd> to drag-pan.</div>
+          <div class="cg-paint-tools">
+            <div class="cg-paint-modes">
+              <button id="cg-mode-paint" class="cg-paint-chip active" type="button">Paint</button>
+              <button id="cg-mode-navigate" class="cg-paint-chip" type="button">Navigate</button>
+            </div>
+            <label class="cg-paint-tool">
+              <span>Brush</span>
+              <input type="range" id="cg-brush-size" min="3" max="150" value="25" />
+            </label>
+            <button id="cg-eraser" class="cg-paint-chip" type="button">Eraser</button>
+            <button id="cg-clear" class="cg-paint-chip cg-paint-chip--danger" type="button">Clear all</button>
+            <span class="cg-paint-spacer"></span>
+            <button id="cg-paint-done" class="cg-paint-chip cg-paint-chip--primary" type="button">Done</button>
+          </div>
+        </div>
+      </section>
+      <section class="cg-pane" id="cg-pane-reform">
+        <div class="cg-pane-label">Reformed</div>
+        <div class="cg-pano" id="cg-reform"></div>
+        <div class="cg-pane-overlay" id="cg-reform-overlay" hidden>
+          <div class="cg-loading">
+            <div class="cg-loading-title" id="cg-loading-title">Reforming this view</div>
+            <ol class="cg-recipe" id="cg-recipe"></ol>
+            <div class="cg-progress">
+              <div class="cg-progress-track">
+                <div class="cg-progress-bar" id="cg-progress-bar"></div>
+              </div>
+              <div class="cg-progress-meta" id="cg-progress-meta">est. 70s</div>
+            </div>
+            <div class="cg-status" id="cg-status"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/pannellum/pannellum.js"></script>
+    <script type="module" src="./viewer.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>CommonGround</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Google+Sans+Text:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-2: #f8f9fa;
+        --fg: #202124;
+        --fg-2: #5f6368;
+        --divider: #dadce0;
+        --primary: #1a73e8;
+        --primary-hover: #1765c4;
+        --on-primary: #ffffff;
+        --brand: #e8c07d;
+        --ok: #137333;
+        --err: #c5221f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: 'Google Sans Text', 'Google Sans', Roboto, system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        width: 280px;
+        margin: 0;
+        padding: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Google Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.1px;
+        margin-bottom: 4px;
+      }
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--brand);
+        box-shadow: 0 0 6px rgba(232, 192, 125, 0.7);
+      }
+      p {
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.4px;
+        color: var(--fg-2);
+        margin: 4px 0 14px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        margin: 6px 0;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--divider);
+      }
+      .row:last-of-type { border-bottom: none; }
+      .row span:first-child {
+        color: var(--fg-2);
+        font-weight: 500;
+        letter-spacing: 0.4px;
+      }
+      .ok { color: var(--ok); font-weight: 500; }
+      .miss { color: var(--err); font-weight: 500; }
+      .btn {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        margin-top: 12px;
+        padding: 10px 24px;
+        height: 40px;
+        background: var(--primary);
+        color: var(--on-primary);
+        border: none;
+        border-radius: 9999px;
+        font-family: 'Google Sans Text', Roboto, sans-serif;
+        font-weight: 500;
+        font-size: 13px;
+        letter-spacing: 0.1px;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+        line-height: 20px;
+        transition: background 120ms cubic-bezier(.2,0,0,1), box-shadow 120ms cubic-bezier(.2,0,0,1);
+      }
+      .btn:hover {
+        background: var(--primary-hover);
+        box-shadow: 0 1px 2px 0 rgba(60,64,67,.30), 0 1px 3px 1px rgba(60,64,67,.15);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>CommonGround</span>
+    </div>
+    <p>Open Google Maps Street View and use the floating button to reform any pano.</p>
+    <div class="row"><span>Google Maps key</span><span id="g-status">…</span></div>
+    <div class="row"><span>OpenAI key</span><span id="o-status">…</span></div>
+    <a id="history-link" class="btn">View history</a>
+    <script type="module" src="popup.ts"></script>
+  </body>
+</html>

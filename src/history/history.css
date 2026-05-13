@@ -1,0 +1,208 @@
+/* ============================================================
+   History page (full-screen). Material Design 3 dark surface.
+   Cards in a grid, M3 typography + elevation.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  --md-surface:                  #141218;
+  --md-surface-container-low:    #1d1b20;
+  --md-surface-container:        #211f26;
+  --md-surface-container-high:   #2b2930;
+  --md-surface-container-highest:#36343b;
+  --md-on-surface:               #e6e0e9;
+  --md-on-surface-variant:       #cac4d0;
+  --md-outline:                  #938f99;
+  --md-outline-variant:          #49454f;
+  --md-primary:                  #d0bcff;
+  --md-on-primary:               #381e72;
+  --md-primary-container:        #4f378b;
+  --md-on-primary-container:     #eaddff;
+
+  --cg-brand:                    #e8c07d;
+
+  --md-elev-1: 0 1px 2px 0 rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.15);
+  --md-elev-2: 0 1px 2px 0 rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.15);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: 'Google Sans Text', 'Google Sans', Roboto, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* ============ Top app bar ============ */
+.cg-h {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--md-surface-container);
+  border-bottom: 1px solid var(--md-outline-variant);
+  height: 64px;
+}
+.cg-h-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cg-h strong {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.15px;
+  color: var(--md-on-surface);
+}
+.cg-h-sub {
+  font-family: 'Google Sans Text', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: lowercase;
+  color: var(--cg-brand);
+}
+.cg-h-count {
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+/* ============ Mini map ============ */
+.cg-map {
+  margin: 24px;
+  border-radius: 16px;            /* M3 large */
+  overflow: hidden;
+  background: var(--md-surface-container);
+  box-shadow: var(--md-elev-1);
+}
+.cg-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* ============ Card grid ============ */
+.cg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(296px, 1fr));
+  gap: 16px;
+  padding: 0 24px 40px;
+}
+
+.cg-card {
+  background: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 12px;            /* M3 medium for cards */
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 150ms cubic-bezier(.2,0,0,1), border-color 150ms cubic-bezier(.2,0,0,1), transform 120ms cubic-bezier(.2,0,0,1), box-shadow 150ms cubic-bezier(.2,0,0,1);
+  display: flex;
+  flex-direction: column;
+  color: var(--md-on-surface);
+  text-decoration: none;
+}
+.cg-card:hover {
+  background: var(--md-surface-container);
+  border-color: var(--md-outline);
+  transform: translateY(-2px);
+  box-shadow: var(--md-elev-1);
+}
+.cg-card .cg-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+.cg-card .cg-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+.cg-card .cg-thumb-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(232, 192, 125, 0.92);
+  color: #1a1407;
+  font-family: 'Google Sans Text', Roboto, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.cg-card .cg-meta {
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 4px;
+}
+.cg-card .cg-address {
+  font-family: 'Google Sans Text', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: var(--md-on-surface);
+}
+.cg-card .cg-pano-id {
+  font-size: 10px;
+  color: var(--md-on-surface-variant);
+  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.4px;
+}
+.cg-card .cg-dates {
+  font-size: 11px;
+  color: var(--md-on-surface-variant);
+  margin-top: 8px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  letter-spacing: 0.4px;
+}
+.cg-card .cg-dates strong {
+  color: var(--md-on-surface);
+  font-weight: 500;
+}
+
+/* ============ Empty state ============ */
+.cg-empty {
+  text-align: center;
+  padding: 80px 28px;
+  color: var(--md-on-surface-variant);
+}
+.cg-empty h2 {
+  font-family: 'Google Sans', sans-serif;
+  color: var(--md-on-surface);
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0 0 8px;
+  letter-spacing: 0;
+}
+.cg-empty p {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  margin: 0;
+  max-width: 480px;
+  margin-inline: auto;
+}
+.cg-empty em {
+  color: var(--cg-brand);
+  font-style: normal;
+}
